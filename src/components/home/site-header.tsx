@@ -17,24 +17,101 @@ type PrimaryNavigationProps = {
   onNavigate: () => void;
 };
 
-function PrimaryNavigation({ locale, pathname, className, onNavigate }: PrimaryNavigationProps) {
+
+function PrimaryNavigation({
+  locale,
+  pathname,
+  className,
+  onNavigate,
+}: PrimaryNavigationProps) {
   const messages = navigationMessages[locale];
 
   return (
-    <nav aria-label={messages.mainLabel} className={className}>
-      <ul className="flex flex-col gap-1 md:flex-row md:justify-center">
+    <nav
+      aria-label={messages.mainLabel}
+      className={`${className} w-full`}
+    >
+      <ul
+        className="
+          flex flex-col
+          md:w-full
+          md:flex-row
+          md:items-stretch
+          md:border-b
+          md:border-white/25
+        "
+      >
         {navigationItems.map((item) => {
-          const href = item === "about" ? `/${locale}` : `/${locale}/${item}`;
+          const href =
+            item === "about"
+              ? `/${locale}`
+              : `/${locale}/${item}`;
+
           const isPage = pathname === href;
-          const isSection = item !== "about" && pathname.startsWith(`${href}/`);
+
+          const isSection =
+            item !== "about" &&
+            pathname.startsWith(`${href}/`);
+
+          const isActive = isPage || isSection;
 
           return (
-            <li key={item}>
+            <li
+              key={item}
+              className="
+                relative
+                md:flex-1
+                md:after:absolute
+                md:after:right-0
+                md:after:top-1/2
+                md:after:h-10
+                md:after:w-px
+                md:after:-translate-y-1/2
+                md:after:bg-white/35
+                md:last:after:hidden
+              "
+            >
               <Link
                 href={href}
                 onNavigate={onNavigate}
-                aria-current={isPage ? "page" : isSection ? "location" : undefined}
-                className="header-link w-full justify-start rounded-r-md border-l-2 px-3 md:w-auto md:rounded-none md:border-b-2 md:border-l-0"
+                aria-current={
+                  isPage
+                    ? "page"
+                    : isSection
+                      ? "location"
+                      : undefined
+                }
+                className={`
+                  relative flex w-full
+                  items-center justify-start
+                  px-5 py-3
+                  font-medium tracking-tight
+                  transition-colors duration-200
+                  md:justify-center
+                  md:whitespace-nowrap
+                  md:py-5
+                  md:text-xs
+                  lg:text-sm
+                  xl:text-base
+
+                  ${
+                    isActive
+                      ? `
+                        text-[#A3FA4B]
+                        md:after:absolute
+                        md:after:bottom-[-1px]
+                        md:after:left-[10%]
+                        md:after:h-1
+                        md:after:w-[80%]
+                        md:after:bg-[#A3FA4B]
+                        md:after:shadow-[0_0_12px_#A3FA4B66]
+                      `
+                      : `
+                        text-white
+                        hover:text-[#A3FA4B]
+                      `
+                  }
+                `}
               >
                 {messages.items[item]}
               </Link>
@@ -61,8 +138,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   }
 
   return (
-    <header className="border-b border-foreground/15 bg-background/90">
-      <div className="relative mx-auto grid w-full max-w-7xl px-4 py-2 sm:px-8 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
+    <header className="">
+      <div className="relative mx-auto grid w-full max-w-7xl px-4 py-2 sm:px-8 md:grid-cols-[6rem_minmax(0,1fr)_6rem] md:items-center md:gap-4">
         <details
           ref={mobileMenu}
           className="group md:hidden"

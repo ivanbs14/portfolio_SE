@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SiteHeader } from "@/components/site-header";
+import { SiteHeader } from "@/components/home/site-header";
 import { getLocale, locales } from "@/lib/locales";
 import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/latin-700.css";

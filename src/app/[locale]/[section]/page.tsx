@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale } from "@/lib/locales";
 import { sections } from "@/lib/navigation";
 import { navigationMessages } from "@/messages/navigation";
+import { SkillsSection } from "@/components/skills/SkillsSection";
 
 type SectionPageProps = {
   params: Promise<{ locale: string; section: string }>;
@@ -31,13 +32,22 @@ export async function generateMetadata({ params }: SectionPageProps): Promise<Me
   };
 }
 
-export default async function SectionPage({ params }: SectionPageProps) {
+export default async function SectionPage({
+  params,
+}: SectionPageProps) {
   const { locale, section } = await params;
-  const title = navigationMessages[getLocale(locale)].items[getSection(section)];
+
+  const currentSection = getSection(section);
+  const currentLocale = getLocale(locale);
+  const title = navigationMessages[currentLocale].items[currentSection];
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-8 sm:py-14">
-      <h1 className="font-display text-5xl leading-none font-bold sm:text-6xl">{title}</h1>
+    <main className="mx-auto w-full max-w-7xl px-4 py-2 sm:px-8 sm:py-5">
+      <h1 className="font-display text-5xl leading-none font-bold sm:text-6xl">
+        {title}
+      </h1>
+
+      {currentSection === "skills" && <SkillsSection locale={currentLocale} />}
     </main>
   );
 }

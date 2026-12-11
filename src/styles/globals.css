@@ -36,3 +36,66 @@
     @apply min-w-0 rounded-xl border border-foreground/20 bg-surface/90 p-5;
   }
 }
+
+
+@keyframes energy-charge {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes technical-skill-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes technical-skill-shine {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(400%);
+  }
+}
+
+.technical-skill-fill {
+  transform-origin: left;
+  animation: technical-skill-fill 1.5s ease-out both;
+}
+
+.technical-skill-shine {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 35%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+
+  animation: technical-skill-shine 2.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technical-skill-fill,
+  .technical-skill-shine {
+    animation: none;
+  }
+
+  .technical-skill-shine {
+    display: none;
+  }
+}
