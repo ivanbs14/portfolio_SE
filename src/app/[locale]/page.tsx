@@ -8,7 +8,6 @@ import { StackList } from "@/components/component/StackList";
 import { SiDocker, SiNodedotjs, SiPostgresql, SiReact } from "react-icons/si";
 import { ShortcutSection } from "@/components/home/ShortcutSection";
 import { FiBriefcase, FiFolder, FiMail } from "react-icons/fi";
-import { locale } from "next/root-params";
 import { ProfileCard } from "@/components/component/ProfileCard";
 
 type HomePageProps = {
@@ -28,10 +27,14 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 }
 
 export default async function HomePage({ params }: HomePageProps) {
-  const messages = homeMessages[getLocale((await params).locale)];
+  const locale = getLocale((await params).locale);
+  const messages = homeMessages[locale];
 
   return (
-    <main className="mx-auto grid w-full max-w-7xl gap-5 px-4 py-10 sm:px-8 sm:py-14 lg:gap-7">
+    <main
+      data-page="home"
+      className="mx-auto grid w-full max-w-7xl gap-5 px-4 py-10 sm:px-8 sm:py-14 lg:gap-7"
+    >
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-7">
 
         <ProfileCard

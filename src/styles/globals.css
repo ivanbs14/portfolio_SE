@@ -16,10 +16,15 @@
 
   body {
     @apply min-h-dvh bg-background font-sans text-foreground;
-    background-image: linear-gradient(#0d1117cc, #0d111780), url("/images/backgr.png");
+    background-image: linear-gradient(rgb(13 17 23 / 25%), rgb(13 17 23 / 10%)),
+      var(--page-background-image, url("/images/backgr.png"));
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
+  }
+
+  body:has(main[data-page="home"]) {
+    --page-background-image: url("/images/back_gr_home.png");
   }
 }
 
