@@ -4,6 +4,7 @@ import { getLocale } from "@/lib/locales";
 import { sections } from "@/lib/navigation";
 import { navigationMessages } from "@/messages/navigation";
 import { SkillsSection } from "@/components/skills/SkillsSection";
+import { ContactSection } from "@/components/contact/ContactSection";
 
 type SectionPageProps = {
   params: Promise<{ locale: string; section: string }>;
@@ -48,6 +49,7 @@ export default async function SectionPage({
       </h1>
 
       {currentSection === "skills" && <SkillsSection locale={currentLocale} />}
+      {currentSection === "contact" && <ContactSection locale={currentLocale} />}
     </main>
   );
 }
