@@ -39,15 +39,17 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
   const { brand, brandColor, logoSrc, company, title, period, location, description, technologies } = experience;
 
   return (
-    <article className="grid gap-4 rounded-2xl border border-teal-100/25 bg-linear-to-br from-[#0c1c1f] to-[#071215] p-4 text-foreground shadow-lg shadow-black/30 sm:p-5 lg:grid-cols-[9rem_minmax(0,1fr)] xl:grid-cols-[11rem_minmax(0,1fr)]">
+    <article className="grid gap-4 rounded-2xl border border-teal-100/25 bg-linear-to-br from-[#0c1c1f] to-[#071215] p-4 text-foreground shadow-lg shadow-black/30 sm:p-5 lg:grid-cols-[8rem_minmax(0,1fr)] xl:grid-cols-[9rem_minmax(0,1fr)]">
       <div
         aria-hidden="true"
-        className="grid min-h-14 w-fit min-w-24 place-items-center self-start rounded-xl border border-teal-100/20 bg-[#071315] px-4 py-3 lg:min-h-20 lg:w-full"
+        className="grid min-h-12 w-fit min-w-20 place-items-center self-start rounded-xl border border-teal-100/20 bg-[#071315] px-3 py-2 lg:min-h-16 lg:w-full"
       >
         {logoSrc ? (
-          <Image src={logoSrc} alt="" width={132} height={44} className="h-11 w-full object-contain" />
+          <span className="grid h-11 w-full place-items-center">
+            <Image src={logoSrc} alt="" width={132} height={44} className="h-auto max-h-full w-auto max-w-full rounded-md" />
+          </span>
         ) : (
-          <span className="text-xl font-extrabold tracking-tight xl:text-2xl" style={{ color: brandColor }}>
+          <span className="text-lg font-extrabold tracking-tight xl:text-xl" style={{ color: brandColor }}>
             {brand}
           </span>
         )}

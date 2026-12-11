@@ -20,6 +20,7 @@ const longView = {
   id: "longview",
   company: "LongView Tecnologia",
   brand: "LongView",
+  logoSrc: "/images/longview_log.png",
   technologies: [tech.next, tech.nest, tech.ts, tech.postgres, tech.mongo, tech.aws],
 };
 
@@ -27,6 +28,7 @@ const hausey = {
   id: "hausey",
   company: "Hausey",
   brand: "Hausey",
+  logoSrc: "/images/hausey_log.png",
   technologies: [tech.next, tech.nest, tech.postgres, tech.mongo, tech.aws],
 };
 
@@ -34,6 +36,7 @@ const bugaboo = {
   id: "bugaboo",
   company: "Bugaboo Studio",
   brand: "Bugaboo",
+  logoSrc: "/images/bugaboo_log.png",
   technologies: [tech.react, tech.ts, tech.tailwind, tech.styled, tech.mongo],
 };
 
