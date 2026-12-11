@@ -7,6 +7,7 @@ import { SkillsSection } from "@/components/skills/SkillsSection";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { projectMessages } from "@/messages/projects";
+import { ExperienceSection } from "@/components/experience/ExperienceSection";
 
 type SectionPageProps = {
   params: Promise<{ locale: string; section: string }>;
@@ -55,6 +56,7 @@ export default async function SectionPage({
       )}
       {currentSection === "skills" && <SkillsSection locale={currentLocale} />}
       {currentSection === "contact" && <ContactSection locale={currentLocale} />}
+      {currentSection === "experience" && <ExperienceSection locale={currentLocale} />}
     </main>
   );
 }
