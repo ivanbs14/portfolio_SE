@@ -45,7 +45,7 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
         className="grid min-h-12 w-fit min-w-20 place-items-center self-start rounded-xl border border-teal-100/20 bg-[#071315] px-3 py-2 lg:min-h-16 lg:w-full"
       >
         {logoSrc ? (
-          <span className="grid h-11 w-full place-items-center">
+          <span className="grid h-8 w-24 place-items-center lg:h-11 lg:w-full">
             <Image src={logoSrc} alt="" width={132} height={44} className="h-auto max-h-full w-auto max-w-full rounded-md" />
           </span>
         ) : (

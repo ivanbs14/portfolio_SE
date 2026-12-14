@@ -45,11 +45,21 @@
 
 @keyframes energy-charge {
   0% {
-    transform: translateX(-100%);
+    transform: var(--energy-charge-from, translateX(-100%));
   }
 
   100% {
-    transform: translateX(200%);
+    transform: var(--energy-charge-to, translateX(200%));
+  }
+}
+
+@keyframes experience-timeline-fill {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
   }
 }
 

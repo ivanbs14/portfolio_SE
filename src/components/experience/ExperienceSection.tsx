@@ -35,24 +35,34 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
         <ExperienceBadge years={years} label={label} />
       </div>
 
-      <ol
-        role="list"
-        className="relative grid list-none gap-5 pl-7 before:absolute before:inset-y-0 before:left-[7px] before:w-px before:bg-linear-to-b before:from-accent/20 before:via-accent before:to-accent/20 sm:gap-6 sm:pl-10 lg:col-start-2"
-      >
-        {experiences.map((experience) => (
-          <li key={experience.id} className="relative min-w-0">
+      <div className="relative lg:col-start-2">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-[7px] w-0.5 rounded-full bg-accent/20"
+        >
+          <span className="relative block h-full origin-top overflow-hidden rounded-full bg-linear-to-b from-[#ADFF54] to-[#8EF54B] shadow-[0_0_8px_#A3FA4B40] motion-safe:animate-[experience-timeline-fill_1.5s_ease-out_200ms_both]">
             <span
-              aria-hidden="true"
-              className="absolute top-9 -left-7 z-10 size-4 rounded-full bg-accent shadow-[0_0_14px] shadow-accent/60 ring-2 ring-background sm:-left-10"
+              className="absolute inset-x-0 top-0 hidden h-1/2 bg-linear-to-b from-transparent via-white/60 to-transparent motion-safe:block motion-safe:animate-[energy-charge_2s_linear_1.7s_infinite_both] [--energy-charge-from:translateY(-100%)] [--energy-charge-to:translateY(200%)]"
             />
-            <span
-              aria-hidden="true"
-              className="absolute top-11 -left-5 h-px w-5 bg-accent/50 sm:-left-8 sm:w-8"
-            />
-            <ExperienceCard experience={experience} />
-          </li>
-        ))}
-      </ol>
+          </span>
+        </span>
+
+        <ol role="list" className="grid list-none gap-5 pl-7 sm:gap-6 sm:pl-10">
+          {experiences.map((experience) => (
+            <li key={experience.id} className="relative min-w-0">
+              <span
+                aria-hidden="true"
+                className="absolute top-9 -left-7 z-10 size-4 rounded-full bg-accent shadow-[0_0_14px] shadow-accent/60 ring-2 ring-background sm:-left-10"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute top-11 -left-5 h-px w-5 bg-accent/50 sm:-left-8 sm:w-8"
+              />
+              <ExperienceCard experience={experience} />
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
