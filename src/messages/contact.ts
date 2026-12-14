@@ -11,6 +11,43 @@ export const contactSectionTitles: Record<Locale, string> = {
   en: "Contact channels",
 };
 
+export const contactFormMessages = {
+  pt: {
+    labels: {
+      title: "Envie uma mensagem",
+      name: "Seu nome",
+      email: "Seu e-mail",
+      subject: "Assunto",
+      message: "Sua mensagem",
+      submit: "Enviar mensagem",
+      hint: "Abre seu aplicativo de e-mail.",
+    },
+    subjects: [
+      "Oportunidade profissional",
+      "Proposta de projeto",
+      "Parceria",
+      "Outro assunto",
+    ],
+  },
+  en: {
+    labels: {
+      title: "Send a message",
+      name: "Your name",
+      email: "Your email",
+      subject: "Subject",
+      message: "Your message",
+      submit: "Send message",
+      hint: "Opens your email app.",
+    },
+    subjects: [
+      "Career opportunity",
+      "Project proposal",
+      "Partnership",
+      "Other subject",
+    ],
+  },
+};
+
 export const contactAvailabilityMessages = {
   pt: {
     label: "Disponibilidade profissional",

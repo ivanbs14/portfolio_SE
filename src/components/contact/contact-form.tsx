@@ -3,20 +3,18 @@
 import { useId, type FormEvent } from "react";
 import { FiChevronDown, FiMail, FiSend } from "react-icons/fi";
 
-const defaultLabels = {
-  title: "Envie uma mensagem",
-  name: "Seu nome",
-  email: "Seu e-mail",
-  subject: "Assunto",
-  message: "Sua mensagem",
-  submit: "Enviar mensagem",
-  hint: "Abre seu aplicativo de e-mail.",
-};
-
 type ContactFormProps = {
   recipient: string;
   subjects: readonly string[];
-  labels?: Partial<typeof defaultLabels>;
+  labels: {
+    title: string;
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+    submit: string;
+    hint: string;
+  };
 };
 
 const fieldClassName =
@@ -27,9 +25,8 @@ const fieldClassName =
 export function ContactForm({
   recipient,
   subjects,
-  labels,
+  labels: text,
 }: ContactFormProps) {
-  const text = { ...defaultLabels, ...labels };
   const headingId = useId();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {

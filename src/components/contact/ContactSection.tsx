@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { contacts } from "@/data/contacts";
+import { contactEmail, contacts } from "@/data/contacts";
 import type { Locale } from "@/lib/locales";
 import {
   contactAvailabilityMessages,
+  contactFormMessages,
   contactIntroductions,
   contactSectionTitles,
 } from "@/messages/contact";
@@ -25,7 +26,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
 
       <div className="relative mx-auto aspect-[1040/1512] w-full max-w-[260px] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none">
         <Image
-          src="/images/profile_card.png"
+          src="/images/Escudo_contact.png"
           alt="Ivan Barbosa - Software Engineer"
           fill
           sizes="(min-width: 1280px) 268px, (min-width: 1024px) 22vw, 260px"
@@ -40,15 +41,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
           locale={locale}
         />
 
-        <ContactForm
-          recipient="ivanbarbosa.dev@gmail.com"
-          subjects={[
-            "Oportunidade profissional",
-            "Proposta de projeto",
-            "Parceria",
-            "Outro assunto",
-          ]}
-        />
+        <ContactForm recipient={contactEmail} {...contactFormMessages[locale]} />
       </div>
 
       <AvailabilitySection label={label} items={items} className="lg:col-span-full" />

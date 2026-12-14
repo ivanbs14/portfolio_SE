@@ -1,5 +1,7 @@
 import type { ContactItem } from "@/components/contact/ContactCard";
 
+export const contactEmail = "ivanbarbosag@gmail.com";
+
 export const contacts: readonly ContactItem[] = [
   {
     channel: "linkedin",
@@ -16,7 +18,7 @@ export const contacts: readonly ContactItem[] = [
   {
     channel: "email",
     title: "E-mail",
-    description: "ivanbarbosag@gmail.com",
+    description: contactEmail,
   },
   {
     channel: "whatsapp",
