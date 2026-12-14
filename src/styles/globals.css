@@ -26,6 +26,10 @@
   body:has(main[data-page="home"]) {
     --page-background-image: url("/images/back_gr_home.png");
   }
+
+  body:has(.project-detail-dialog[open]) {
+    overflow: hidden;
+  }
 }
 
 @layer components {
@@ -39,6 +43,30 @@
 
   .home-panel {
     @apply min-w-0 rounded-xl border border-foreground/20 bg-surface/90 p-5;
+  }
+
+  .project-detail-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(calc(100% - 2rem), clamp(44rem, 70vw, 73rem));
+    height: min(66dvh, 38.5rem);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    border: 1px solid transparent;
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(ellipse at 72% 0%, rgb(163 255 71 / 8%), transparent 43%) padding-box,
+      radial-gradient(ellipse at 18% 100%, rgb(163 255 71 / 12%), transparent 40%) padding-box,
+      linear-gradient(145deg, #141e21, #10191c 58%, #142024) padding-box,
+      radial-gradient(ellipse at 75% 0%, var(--color-accent), transparent 24%) border-box,
+      radial-gradient(ellipse at 17% 100%, var(--color-accent), transparent 27%) border-box,
+      linear-gradient(135deg, #b0d591, #c0cbd0 55%, #9dc8a3) border-box;
+    box-shadow: 0 16px 52px rgb(0 0 0 / 45%), 0 0 24px rgb(163 255 71 / 9%);
+  }
+
+  .project-detail-dialog::backdrop {
+    background: rgb(8 12 17 / 65%);
   }
 }
 

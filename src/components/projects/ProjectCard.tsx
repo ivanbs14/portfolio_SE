@@ -1,28 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useId, type MouseEventHandler } from "react";
+import type { ProjectTechnology } from "./ProjectTechnologies";
 
 export type Project = {
   id: string;
   title: string;
   category: string;
+  description?: string;
+  technologies?: readonly ProjectTechnology[];
   imageSrc: string;
   imagePosition?: string;
-  href?: string;
+  repositoryUrl?: string;
+  demoUrl?: string;
+  youtubeVideoId?: string;
   featured?: boolean;
 };
 
 type ProjectCardProps = {
   project: Project;
+  onOpenDetails: MouseEventHandler<HTMLButtonElement>;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  const { href } = project;
+export function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
+  const titleId = useId();
   const borderClass = project.featured
     ? "border-[#9bff86] ring-1 ring-[#9bff86]"
     : "border-white/10";
-  const cardClassName = `relative isolate flex aspect-[5/6] w-full flex-col justify-end overflow-hidden rounded-[20px] border bg-[#141519] ${borderClass}`;
-  const content = (
-    <>
+
+  return (
+    <article
+      className={`group relative isolate flex aspect-[5/6] w-full flex-col justify-end overflow-hidden rounded-[20px] border bg-[#141519] hover:border-[#9bff86] hover:ring-1 hover:ring-[#9bff86] ${borderClass}`}
+    >
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-labelledby={titleId}
+        onClick={onOpenDetails}
+        className="absolute inset-0 z-10 cursor-pointer rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#9bff86]"
+      />
+
       <Image
         src={project.imageSrc}
         alt=""
@@ -39,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="relative flex items-end justify-between gap-3 p-5 sm:p-6">
         <div className="min-w-0">
-          <h2 className="text-lg leading-tight font-semibold tracking-tight text-white lg:text-xl">
+          <h2 id={titleId} className="text-lg leading-tight font-semibold tracking-tight text-white lg:text-xl">
             {project.title}
           </h2>
           <p className="mt-1 text-sm text-white/70 lg:text-base">
@@ -47,12 +64,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </p>
         </div>
 
-        {href && (
-          <span
-            aria-hidden="true"
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-black/45 text-white group-hover:bg-[#9bff86] group-hover:text-[#101114] group-focus-visible:bg-[#9bff86] group-focus-visible:text-[#101114]"
+        {project.repositoryUrl && (
+          <Link
+            href={project.repositoryUrl}
+            aria-label={`${project.title} · GitHub`}
+            className="relative z-20 grid size-9 shrink-0 place-items-center rounded-full bg-black/45 text-white hover:bg-[#9bff86] hover:text-[#101114] focus-visible:bg-[#9bff86] focus-visible:text-[#101114] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9bff86]"
           >
             <svg
+              aria-hidden="true"
               className="size-5"
               viewBox="0 0 24 24"
               fill="none"
@@ -63,24 +82,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
             >
               <path d="M5 19 19 5M7 5h12v12" />
             </svg>
-          </span>
+          </Link>
         )}
       </div>
-    </>
-  );
-
-  return (
-    <article className="min-w-0">
-      {href ? (
-        <Link
-          href={href}
-          className={`group ${cardClassName} hover:border-[#9bff86] hover:ring-1 hover:ring-[#9bff86] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9bff86]`}
-        >
-          {content}
-        </Link>
-      ) : (
-        <div className={cardClassName}>{content}</div>
-      )}
     </article>
   );
 }

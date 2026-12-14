@@ -7,7 +7,11 @@ import { SkillsSection } from "@/components/skills/SkillsSection";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { ProjectsIntroduction } from "@/components/projects/ProjectsIntroduction";
-import { projectIntroductions, projectMessages } from "@/messages/projects";
+import {
+  projectDetailsLabels,
+  projectIntroductions,
+  projectMessages,
+} from "@/messages/projects";
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 
 type SectionPageProps = {
@@ -55,7 +59,11 @@ export default async function SectionPage({
       {currentSection === "projects" && (
         <>
           <ProjectsIntroduction description={projectIntroductions[currentLocale]} />
-          <ProjectsGrid projects={projectMessages[currentLocale]} />
+          <ProjectsGrid
+            projects={projectMessages[currentLocale]}
+            detailsLabels={projectDetailsLabels[currentLocale]}
+            locale={currentLocale}
+          />
         </>
       )}
       {currentSection === "skills" && <SkillsSection locale={currentLocale} />}
