@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/locales";
+import { projectIntroductions } from "./projects";
 
 type HomeMessages = {
   pageTitle: string;
@@ -8,7 +9,6 @@ type HomeMessages = {
   shortcuts: string;
   description: string;
   Shortcut1: string;
-  Shortcut2: string;
   Shortcut3: string;
   Shortcut1Description: string;
   Shortcut2Description: string;
@@ -25,9 +25,8 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     shortcuts: "Atalhos",
     description: "Desenvolvedor Full Stack com foco em React, Next.js, Node.js e TypeScript. Experiência em produtos digitais, liderança técnica e construção de interfaces modernas.",
     Shortcut1: "Portfólio",
-    Shortcut2: "Currículo",
     Shortcut3: "Contato",
-    Shortcut1Description: "Veja soluções e produtos que desenvolvi.",
+    Shortcut1Description: projectIntroductions.pt,
     Shortcut2Description: "Conheça minha trajetória profissional.",
     Shortcut3Description: "Vamos conversar sobre seu projeto.",
     Stacks: "Stacks / ferramentas",
@@ -40,9 +39,8 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     shortcuts: "Shortcuts",
     description: "Full Stack Developer focused on React, Next.js, Node.js and TypeScript. Experience in digital products, technical leadership and building modern interfaces.",
     Shortcut1: "Portfolio",
-    Shortcut2: "Resume",
     Shortcut3: "Contact",
-    Shortcut1Description: "See solutions and products I have developed.",
+    Shortcut1Description: projectIntroductions.en,
     Shortcut2Description: "Learn about my professional journey.",
     Shortcut3Description: "Let's talk about your project.",
     Stacks: "Stacks / tools",

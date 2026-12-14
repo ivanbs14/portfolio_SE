@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale } from "@/lib/locales";
 import { technicalAttributes } from "@/lib/technical-attributes";
 import { homeMessages } from "@/messages/home";
+import { navigationMessages } from "@/messages/navigation";
 import { TechnicalAttribute } from "@/components/component/TechnicalAttribute";
 import { ProfessionalSummary } from "@/components/component/ProfessionalSummary";
 import { StackList } from "@/components/component/StackList";
@@ -41,8 +42,8 @@ export default async function HomePage({ params }: HomePageProps) {
           image="/images/profile_card.png"
           alt="Ivan Barbosa - Software Engineer"
         />
-        
-        <div className="min-w-0 space-y-6 lg:col-start-2 lg:row-start-1 lg:py-8">
+
+        <div className="min-w-0 space-y-6 lg:col-start-2 lg:row-start-1 lg:pb-8">
           <div className="flex items-start gap-4 sm:gap-5">
             <span
               aria-hidden="true"
@@ -55,16 +56,14 @@ export default async function HomePage({ params }: HomePageProps) {
                 lg:h-20 lg:w-3.5
               "
             />
-            
+
             <div className="min-w-0">
               <h1
                 className="
-                  font-sans text-4xl font-black italic
-                  leading-none tracking-[-0.035em]
+                  font-display text-3xl font-bold leading-tight
                   text-[#F5F5F5]
-                  sm:text-5xl
-                  lg:text-6xl
-                  xl:text-7xl
+                  sm:text-4xl
+                  xl:text-5xl
                   [text-shadow:0_3px_4px_rgba(0,0,0,0.8)]
                 "
               >
@@ -86,7 +85,7 @@ export default async function HomePage({ params }: HomePageProps) {
               </p>
             </div>
           </div>
-          
+
           <ProfessionalSummary
               description={messages.description}
           />
@@ -112,8 +111,8 @@ export default async function HomePage({ params }: HomePageProps) {
               },
             ]}
           />
-        </div>  
-        
+        </div>
+
         <section
           aria-labelledby="attributes-heading"
           className="
@@ -178,7 +177,7 @@ export default async function HomePage({ params }: HomePageProps) {
           },
           {
             icon: <FiBriefcase  />,
-            title: (messages.Shortcut2),
+            title: navigationMessages[locale].items.experience,
             description: (messages.Shortcut2Description),
             href: `/${locale}/experience`,
           },

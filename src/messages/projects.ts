@@ -1,6 +1,11 @@
 import type { Project } from "@/components/projects/ProjectCard";
 import type { Locale } from "@/lib/locales";
 
+export const projectIntroductions: Record<Locale, string> = {
+  pt: "Veja soluções e produtos que desenvolvi.",
+  en: "See solutions and products I have developed.",
+};
+
 const finance = {
   id: "finance",
   title: "Finance",
