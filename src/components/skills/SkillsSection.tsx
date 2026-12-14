@@ -1,4 +1,3 @@
-import { ProfileCard } from "../component/ProfileCard";
 import type { Locale } from "@/lib/locales";
 import { skillsMessages } from "@/messages/skills";
 import { TechnicalProfile } from "./TechnicalProfile";
@@ -15,7 +14,7 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
   const messages = skillsMessages[locale];
 
   return (
-    <main className="mx-auto grid w-full max-w-7xl gap-5 px-2 py-10 sm:px-8 sm:py-5 lg:gap-7">
+    <div className="mx-auto grid w-full max-w-7xl gap-5 px-2 py-10 sm:px-8 sm:py-5 lg:gap-7">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-7">
             <div
                 className="
@@ -33,14 +32,7 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
             </div>
 
             <div className="min-w-0 w-full flex-1 space-y-6">
-                <p
-                    className="
-                    font-sans text-base font-normal
-                    leading-relaxed text-[#F5F5F5]
-                    sm:text-lg lg:text-xl
-                    [text-shadow:0_2px_3px_rgba(0,0,0,0.8)]
-                    "
-                >
+                <p className="text-lg text-white/70 sm:text-xl">
                     {messages.description}
                 </p>
 
@@ -70,6 +62,6 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
             stackTitle={messages.mainStack}
             toolsTitle={messages.toolsAndAi}
         />
-    </main>
+    </div>
   );
 }
