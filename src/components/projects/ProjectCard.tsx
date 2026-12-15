@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type ImageProps } from "next/image";
 import Link from "next/link";
 import { useId, type MouseEventHandler } from "react";
 import type { ProjectTechnology } from "./ProjectTechnologies";
@@ -9,7 +9,7 @@ export type Project = {
   category: string;
   description?: string;
   technologies?: readonly ProjectTechnology[];
-  imageSrc: string;
+  imageSrc: ImageProps["src"];
   imagePosition?: string;
   repositoryUrl?: string;
   demoUrl?: string;

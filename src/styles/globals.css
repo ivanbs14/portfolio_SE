@@ -49,9 +49,9 @@
     position: fixed;
     inset: 0;
     width: min(calc(100% - 2rem), clamp(44rem, 70vw, 73rem));
-    height: min(66dvh, 38.5rem);
+    height: fit-content;
     max-width: none;
-    max-height: none;
+    max-height: calc(100dvh - 2rem);
     margin: auto;
     border: 1px solid transparent;
     border-radius: 1.5rem;
@@ -63,6 +63,10 @@
       radial-gradient(ellipse at 17% 100%, var(--color-accent), transparent 27%) border-box,
       linear-gradient(135deg, #b0d591, #c0cbd0 55%, #9dc8a3) border-box;
     box-shadow: 0 16px 52px rgb(0 0 0 / 45%), 0 0 24px rgb(163 255 71 / 9%);
+  }
+
+  .project-detail-dialog[open] {
+    display: flex;
   }
 
   .project-detail-dialog::backdrop {

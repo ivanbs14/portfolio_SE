@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { LuX } from "react-icons/lu";
@@ -20,6 +21,7 @@ export function ProjectsGrid({ projects, detailsLabels, locale }: ProjectsGridPr
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogContentRef = useRef<HTMLDivElement>(null);
   const [activeProject, setActiveProject] = useState<Project>();
+  const activeVideoId = activeProject?.youtubeVideoId?.trim();
   const titleId = useId();
   const descriptionId = useId();
 
@@ -88,50 +90,62 @@ export function ProjectsGrid({ projects, detailsLabels, locale }: ProjectsGridPr
         {activeProject && (
           <div
             ref={dialogContentRef}
-            className={`grid h-full content-start gap-6 overflow-y-auto px-5 pt-16 pb-5 sm:px-8 sm:py-12 lg:px-12 lg:py-20 ${activeProject.youtubeVideoId ? "xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:items-center" : ""}`}
+            className="min-h-0 w-full overflow-y-auto"
           >
-            <div className="min-w-0 max-w-[26rem]">
-              <div className="relative ps-6 sm:ps-8 lg:ps-10">
-                <h2
-                  id={titleId}
-                  className="text-4xl leading-none font-bold tracking-tight italic before:absolute before:start-2 before:top-0 before:h-[0.94em] before:w-1.5 before:-skew-x-[20deg] before:bg-accent lg:text-[3.25rem] lg:before:w-[7px]"
-                >
-                  {activeProject.title}
-                </h2>
-                <p className="mt-1.5 text-base leading-tight text-foreground/90 sm:text-lg lg:text-xl">
-                  {activeProject.category}
-                </p>
+            <div className="grid gap-3 px-5 pt-14 pb-6 sm:px-8 sm:pt-6 sm:pb-8 lg:px-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:items-center xl:gap-5 xl:pt-14">
+              <div className="min-w-0 max-w-[26rem]">
+                <div className="relative ps-6 sm:ps-8 lg:ps-10">
+                  <h2
+                    id={titleId}
+                    className="text-2xl leading-none font-bold tracking-tight italic before:absolute before:start-2 before:top-0 before:h-[0.94em] before:w-1 before:-skew-x-[20deg] before:bg-accent sm:text-3xl lg:text-4xl lg:before:w-1.5"
+                  >
+                    {activeProject.title}
+                  </h2>
+                  <p className="mt-1.5 text-base leading-tight text-foreground/90 sm:text-lg lg:text-xl">
+                    {activeProject.category}
+                  </p>
+                </div>
+
+                {activeProject.description && (
+                  <p
+                    id={descriptionId}
+                    className="relative mt-3 ps-6 text-sm leading-snug before:absolute before:inset-y-0 before:start-1.5 before:w-0.5 before:-skew-x-[4deg] before:bg-accent sm:ps-8 sm:text-base lg:mt-4 lg:text-lg lg:before:w-[3px]"
+                  >
+                    {activeProject.description}
+                  </p>
+                )}
+
+                <ProjectTechnologies
+                  title={detailsLabels.technologies}
+                  technologies={activeProject.technologies}
+                />
+                <ProjectAccess
+                  labels={detailsLabels.access}
+                  repositoryUrl={activeProject.repositoryUrl}
+                  demoUrl={activeProject.demoUrl}
+                />
               </div>
 
-              {activeProject.description && (
-                <p
-                  id={descriptionId}
-                  className="relative mt-6 ps-6 text-sm leading-snug before:absolute before:inset-y-0 before:start-1.5 before:w-0.5 before:-skew-x-[4deg] before:bg-accent sm:ps-8 sm:text-base lg:text-lg lg:before:w-[3px]"
-                >
-                  {activeProject.description}
-                </p>
+              {activeVideoId ? (
+                <ProjectVideo
+                  key={activeVideoId}
+                  videoId={activeVideoId}
+                  projectTitle={activeProject.title}
+                  locale={locale}
+                  labels={detailsLabels.video}
+                />
+              ) : (
+                <div className="relative aspect-video max-h-64 w-full max-w-2xl overflow-hidden rounded-[20px] border border-accent/75 bg-[#091215] shadow-[0_0_22px] shadow-accent/10 sm:max-h-[min(16rem,28dvh)] xl:max-h-none">
+                  <Image
+                    src={activeProject.imageSrc}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 42vw, (min-width: 768px) 42rem, 100vw"
+                    className="object-contain"
+                  />
+                </div>
               )}
-
-              <ProjectTechnologies
-                title={detailsLabels.technologies}
-                technologies={activeProject.technologies}
-              />
-              <ProjectAccess
-                labels={detailsLabels.access}
-                repositoryUrl={activeProject.repositoryUrl}
-                demoUrl={activeProject.demoUrl}
-              />
             </div>
-
-            {activeProject.youtubeVideoId && (
-              <ProjectVideo
-                key={activeProject.youtubeVideoId}
-                videoId={activeProject.youtubeVideoId}
-                projectTitle={activeProject.title}
-                locale={locale}
-                labels={detailsLabels.video}
-              />
-            )}
           </div>
         )}
       </dialog>

@@ -1,3 +1,5 @@
+import { LuAudioLines, LuLayers } from "react-icons/lu";
+import { RiOpenaiFill } from "react-icons/ri";
 import {
   SiArduino,
   SiCmake,
@@ -5,12 +7,17 @@ import {
   SiDocker,
   SiEspressif,
   SiGit,
+  SiGooglegemini,
+  SiMui,
+  SiNestjs,
   SiNextdotjs,
   SiNodedotjs,
+  SiOllama,
   SiPlatformio,
   SiPostgresql,
   SiPrisma,
   SiReact,
+  SiReactquery,
   SiTailwindcss,
   SiTypescript,
 } from "react-icons/si";
@@ -23,7 +30,7 @@ const technologyBadges = {
   nodejs: { label: "Node.js", icon: SiNodedotjs, color: "#83CD29" },
   postgresql: { label: "PostgreSQL", icon: SiPostgresql, color: "#699DC8" },
   prisma: { label: "Prisma", icon: SiPrisma, color: "#E2E8F0" },
-  tailwindcss: { label: "Tailwind", icon: SiTailwindcss, color: "#38BDF8" },
+  tailwindcss: { label: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
   docker: { label: "Docker", icon: SiDocker, color: "#2496ED" },
   cpp: { label: "C++", icon: SiCplusplus, color: "#60A5FA" },
   arduino: { label: "Arduino", icon: SiArduino, color: "#39C3C7" },
@@ -31,6 +38,16 @@ const technologyBadges = {
   platformio: { label: "PlatformIO", icon: SiPlatformio, color: "#F7A642" },
   cmake: { label: "CMake", icon: SiCmake, color: "#38BDF8" },
   git: { label: "Git", icon: SiGit, color: "#F97360" },
+  "material-ui": { label: "Material UI", icon: SiMui, color: "#60A5FA" },
+  nestjs: { label: "NestJS", icon: SiNestjs, color: "#F87171" },
+  zustand: { label: "Zustand", icon: LuLayers, color: "#FBBF24" },
+  "tanstack-query": { label: "TanStack Query", icon: SiReactquery, color: "#F87171" },
+  whisper: { label: "Whisper", icon: LuAudioLines, color: "#E2E8F0" },
+  gemini: { label: "Gemini", icon: SiGooglegemini, color: "#A5B4FC" },
+  openai: { label: "OpenAI", icon: RiOpenaiFill, color: "#E2E8F0" },
+  ollama: { label: "Ollama", icon: SiOllama, color: "#E2E8F0" },
+  "c++17": { label: "C++17", icon: SiCplusplus, color: "#60A5FA" },
+  ctest: { label: "CTest", icon: SiCmake, color: "#38BDF8" },
 };
 
 export type ProjectTechnology = keyof typeof technologyBadges;
@@ -45,8 +62,8 @@ export function ProjectTechnologies({ title, technologies }: ProjectTechnologies
 
   return (
     <ProjectDetailSection title={title}>
-      <ul role="list" className="flex flex-wrap gap-2">
-        {technologies.map((technology) => {
+      <ul role="list" className="flex flex-wrap gap-1.5">
+        {technologies.slice(0, 6).map((technology) => {
           const { label, icon: Icon, color } = technologyBadges[technology];
 
           return (

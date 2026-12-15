@@ -16,52 +16,38 @@ export function ProjectAccess({ labels, repositoryUrl, demoUrl }: ProjectAccessP
   const actions = [
     {
       label: labels.repository,
-      url: repositoryUrl,
+      url: repositoryUrl?.trim(),
       icon: FaGithub,
       appearance: "border-accent/80 bg-white/5 text-foreground",
       hover: "hover:bg-accent/15",
     },
     {
       label: labels.demo,
-      url: demoUrl,
+      url: demoUrl?.trim(),
       icon: LuExternalLink,
       appearance: "border-accent bg-accent text-[#101114]",
       hover: "shadow-[0_0_1rem] shadow-accent/25 hover:brightness-110",
     },
-  ];
+  ].filter(({ url }) => url);
+
+  if (!actions.length) return null;
 
   return (
     <ProjectDetailSection title={labels.title}>
-      <ul role="list" className="grid grid-cols-2 gap-2.5 sm:gap-3">
-        {actions.map(({ label, url, icon: Icon, appearance, hover }) => {
-          const content = (
-            <>
+      <ul role="list" className="flex gap-2">
+        {actions.map(({ label, url, icon: Icon, appearance, hover }) => (
+          <li key={label} className="flex min-w-0 flex-1">
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${actionClass} ${appearance} ${hover} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+            >
               <Icon aria-hidden="true" className="size-4 shrink-0 sm:size-5" />
               <span>{label}</span>
-            </>
-          );
-
-          return (
-            <li key={label} className="flex min-w-0">
-              {url ? (
-                <a
-                  href={url}
-                  className={`${actionClass} ${appearance} ${hover} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
-                >
-                  {content}
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  className={`${actionClass} ${appearance} cursor-not-allowed opacity-50`}
-                >
-                  {content}
-                </button>
-              )}
-            </li>
-          );
-        })}
+            </a>
+          </li>
+        ))}
       </ul>
     </ProjectDetailSection>
   );
