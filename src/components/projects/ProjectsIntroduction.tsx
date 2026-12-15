@@ -4,7 +4,7 @@ type ProjectsIntroductionProps = {
 
 export function ProjectsIntroduction({ description }: ProjectsIntroductionProps) {
   return (
-    <p className="my-6 text-right text-lg text-white/70 sm:text-xl">
+    <p className="my-6 text-left text-lg text-white/70 sm:text-xl">
       {description}
     </p>
   );
