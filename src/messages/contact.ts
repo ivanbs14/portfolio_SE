@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/locales";
 export type ContactFormMessages = {
   labels: Record<"title" | ContactField | "submit" | "sending" | "success" | "error" | "localHostError", string>;
   errors: Record<ContactField, string>;
-  captcha: { notice: string; privacy: string; conjunction: string; terms: string };
+  captcha: { notice: string; privacy: string; terms: string };
   subjects: readonly string[];
 };
 
@@ -40,9 +40,8 @@ export const contactFormMessages = {
       message: "Escreva uma mensagem de 10 a 3.000 caracteres.",
     },
     captcha: {
-      notice: "Protegido pelo hCaptcha. Consulte a",
+      notice: "Protegido pelo hCaptcha.",
       privacy: "Política de Privacidade",
-      conjunction: "e os",
       terms: "Termos de Serviço",
     },
     subjects: [
@@ -72,9 +71,8 @@ export const contactFormMessages = {
       message: "Enter a message between 10 and 3,000 characters.",
     },
     captcha: {
-      notice: "Protected by hCaptcha. See its",
+      notice: "Protected by hCaptcha.",
       privacy: "Privacy Policy",
-      conjunction: "and",
       terms: "Terms of Service",
     },
     subjects: [

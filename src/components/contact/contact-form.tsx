@@ -218,12 +218,17 @@ export function ContactForm({
       </div>
 
       {accessKey && (
-        <p className="mt-2 text-center text-xs text-white/55">
-          {captcha.notice}{" "}
-          <a className="underline" href="https://www.hcaptcha.com/privacy">{captcha.privacy}</a>{" "}
-          {captcha.conjunction}{" "}
-          <a className="underline" href="https://www.hcaptcha.com/terms">{captcha.terms}</a>.
-        </p>
+        <div className="mt-3 text-center text-xs leading-relaxed text-white/55">
+          <p>{captcha.notice}</p>
+          <div className="flex flex-wrap justify-center gap-x-2 sm:gap-x-4">
+            <a className="whitespace-nowrap py-1 underline underline-offset-2" href="https://www.hcaptcha.com/privacy">
+              {captcha.privacy}
+            </a>
+            <a className="whitespace-nowrap py-1 underline underline-offset-2" href="https://www.hcaptcha.com/terms">
+              {captcha.terms}
+            </a>
+          </div>
+        </div>
       )}
     </form>
   );
