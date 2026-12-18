@@ -50,7 +50,7 @@ const codeDraw = {
 export const experienceMessages = {
   pt: {
     label: "Experiência profissional",
-    years: "4+ anos",
+    yearUnits: { singular: "ano", plural: "anos" },
     areas: {
       title: "Áreas de Atuação",
       items: [
@@ -97,7 +97,7 @@ export const experienceMessages = {
   },
   en: {
     label: "Professional experience",
-    years: "4+ years",
+    yearUnits: { singular: "year", plural: "years" },
     areas: {
       title: "Areas of Expertise",
       items: [
@@ -144,7 +144,7 @@ export const experienceMessages = {
   },
 } satisfies Record<Locale, {
   label: string;
-  years: string;
+  yearUnits: { singular: string; plural: string };
   areas: { title: string; items: readonly string[] };
   experiences: readonly Experience[];
 }>;

@@ -10,7 +10,7 @@ type ExperienceSectionProps = {
 };
 
 export function ExperienceSection({ locale }: ExperienceSectionProps) {
-  const { label, years, areas, experiences } = experienceMessages[locale];
+  const { label, yearUnits, areas, experiences } = experienceMessages[locale];
 
   return (
     <section
@@ -32,7 +32,7 @@ export function ExperienceSection({ locale }: ExperienceSectionProps) {
 
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:col-start-2">
         <p className="text-lg text-white/70 sm:text-xl">{label}</p>
-        <ExperienceBadge years={years} label={label} />
+        <ExperienceBadge yearUnits={yearUnits} label={label} />
       </div>
 
       <div className="relative lg:col-start-2">
