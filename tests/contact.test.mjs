@@ -39,7 +39,7 @@ test("flags blank and invalid fields, including subjects outside the available o
   assert.deepEqual(validateContactForm(data, [values.subject]).invalid, ["name", "email", "message"]);
 });
 
-test("sends only the expected Web3Forms fields and uses the visitor's address for Reply-To", async (t) => {
+test("sets the email headers and sends only the five body fields in order", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch", async () => Response.json({ success: true }));
 
   assert.equal(await sendContactMessage({ ...values, to: "ignored@example.com" }, "mock-key", "mock-token"), true);
@@ -48,14 +48,25 @@ test("sends only the expected Web3Forms fields and uses the visitor's address fo
   assert.equal(url, "https://api.web3forms.com/submit");
   assert.equal(request.method, "POST");
   assert.equal(request.redirect, "error");
-  assert.deepEqual(JSON.parse(request.body), {
-    ...values,
-    access_key: "mock-key",
-    replyto: values.email,
-    from_name: "Ivan Barbosa Portfolio",
-    botcheck: false,
-    "h-captcha-response": "mock-token",
-  });
+  assert.deepEqual(Object.entries(JSON.parse(request.body)), [
+    ["access_key", "mock-key"],
+    ["from_name", "Ivan Barbosa | Portfólio"],
+    ["subject", "[Portfólio] Parceria - Ana Silva"],
+    ["replyto", values.email],
+    ["botcheck", false],
+    ["h-captcha-response", "mock-token"],
+    ["Nome", values.name],
+    ["E-mail", values.email],
+    ["Assunto", values.subject],
+    ["Mensagem", values.message],
+    ["Origem", "Portfólio profissional"],
+  ]);
+
+  await sendContactMessage({ ...values, name: "Ana\r\nSilva", subject: "Partnership" }, "mock-key", "mock-token");
+  const [, englishRequest] = fetch.mock.calls[1].arguments;
+  const englishPayload = JSON.parse(englishRequest.body);
+  assert.equal(englishPayload.subject, "[Portfólio] Partnership - Ana Silva");
+  assert.equal(englishPayload.Assunto, "Partnership");
 });
 
 test("requires confirmed API success and handles rate limits, outages and network errors", async (t) => {
