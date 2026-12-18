@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { contactEmail, contacts } from "@/data/contacts";
+import { contacts } from "@/data/contacts";
 import type { Locale } from "@/lib/locales";
 import {
   contactAvailabilityMessages,
@@ -41,7 +41,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
           locale={locale}
         />
 
-        <ContactForm recipient={contactEmail} {...contactFormMessages[locale]} />
+        <ContactForm locale={locale} {...contactFormMessages[locale]} />
       </div>
 
       <AvailabilitySection label={label} items={items} className="lg:col-span-full" />

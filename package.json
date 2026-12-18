@@ -7,8 +7,10 @@
   },
   "scripts": {
     "dev": "next dev",
+    "contact:local": "node scripts/open-local-contact.mjs",
     "build": "next build",
     "start": "next start",
+    "test": "node --test",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
