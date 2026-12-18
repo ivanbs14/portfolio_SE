@@ -16,6 +16,7 @@ import {
   SiTypescript,
 } from "react-icons/si";
 
+import { CardEntranceList } from "../component/CardEntranceList";
 import { TechnologyPanel, type TechnologyItem } from "./technology-panel";
 
 const docker: TechnologyItem = {
@@ -61,7 +62,10 @@ export function SkillsTechnologyPanels({
   toolsTitle,
 }: SkillsTechnologyPanelsProps) {
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-7">
+    <CardEntranceList
+      as="div"
+      className="grid grid-cols-1 gap-5 [--card-entrance-offset:-4rem] [--card-entrance-start-opacity:1] lg:grid-cols-2 lg:gap-7"
+    >
       <TechnologyPanel
         id="skills-main-stack"
         title={stackTitle}
@@ -74,6 +78,6 @@ export function SkillsTechnologyPanels({
         icon={LuSparkles}
         items={tools}
       />
-    </div>
+    </CardEntranceList>
   );
 }

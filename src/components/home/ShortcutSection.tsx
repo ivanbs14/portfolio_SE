@@ -1,9 +1,11 @@
 
 import { useId } from "react";
+import { CardEntranceList } from "../component/CardEntranceList";
 import {
   ShortcutCard,
   type ShortcutCardProps,
 } from "../component/ShortcutCard";
+import styles from "./ShortcutSection.module.css";
 
 type ShortcutSectionProps = {
   title: string;
@@ -25,20 +27,21 @@ export function ShortcutSection({
         {title}
       </h2>
 
-      <ul
-        className="
+      <CardEntranceList
+        className={`
+          ${styles.list}
           grid w-full grid-cols-1
           gap-4
           md:grid-cols-2
           lg:grid-cols-3
-        "
+        `}
       >
         {items.map((item) => (
           <li key={item.href} className="min-w-0">
             <ShortcutCard {...item} />
           </li>
         ))}
-      </ul>
+      </CardEntranceList>
     </section>
   );
 }

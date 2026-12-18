@@ -75,6 +75,24 @@
 }
 
 
+@keyframes home-attributes-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-attributes-entrance {
+    animation: home-attributes-slide-in 850ms ease-out;
+  }
+}
+
 @keyframes energy-charge {
   0% {
     transform: var(--energy-charge-from, translateX(-100%));

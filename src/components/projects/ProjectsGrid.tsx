@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useId, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { LuX } from "react-icons/lu";
+import { CardEntranceList } from "@/components/component/CardEntranceList";
 import type { Locale } from "@/lib/locales";
 import type { ProjectDetailsLabels } from "@/messages/projects";
 import { ProjectAccess } from "./ProjectAccess";
@@ -54,8 +55,8 @@ export function ProjectsGrid({ projects, detailsLabels, locale }: ProjectsGridPr
 
   return (
     <>
-      <ul
-        role="list"
+      <CardEntranceList
+        sequential
         className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4"
       >
         {projects.map((project) => (
@@ -66,7 +67,7 @@ export function ProjectsGrid({ projects, detailsLabels, locale }: ProjectsGridPr
             />
           </li>
         ))}
-      </ul>
+      </CardEntranceList>
 
       <dialog
         ref={dialogRef}

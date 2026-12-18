@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) {
+  .list > [data-card-entrance="waiting"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .list > [data-card-entrance="running"] {
+    animation: enter 700ms ease-out;
+  }
+}
+
+@keyframes enter {
+  from {
+    translate: var(--card-entrance-offset, 9rem 0);
+    opacity: var(--card-entrance-start-opacity, 0);
+  }
+
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}

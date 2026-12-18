@@ -1,0 +1,36 @@
+@media (prefers-reduced-motion: no-preference) {
+  .entrance {
+    animation:
+      drop 1.25s ease-in,
+      spin 1.25s ease-out;
+  }
+}
+
+@keyframes drop {
+  from {
+    translate: 0 calc(-100% - 10rem);
+  }
+
+  68% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+
+  83% {
+    translate: 0 -12px;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: perspective(1200px) rotateY(-2turn);
+  }
+
+  to {
+    transform: perspective(1200px) rotateY(0turn);
+  }
+}

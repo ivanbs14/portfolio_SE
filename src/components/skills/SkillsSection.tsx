@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/locales";
 import { skillsMessages } from "@/messages/skills";
 import { TechnicalProfile } from "./TechnicalProfile";
+import { CardEntranceList } from "../component/CardEntranceList";
 import { TechnicalSkills } from "../component/TechnicalSkills";
 import { technicalSkills } from "@/lib/technical-skills";
 import Image from "next/image";
@@ -36,7 +37,9 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
                     {messages.description}
                 </p>
 
-                <div
+                <CardEntranceList
+                    as="div"
+                    sequential
                     className="
                     grid w-full grid-cols-1 gap-5
                     lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]
@@ -44,18 +47,18 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
                     "
                 >
                     <TechnicalSkills
-                    skills={technicalSkills.map(({ id, icon, value }) => ({
-                        icon,
-                        value,
-                        label: messages.technicalSkills[id],
-                    }))}
+                        skills={technicalSkills.map(({ id, icon, value }) => ({
+                            icon,
+                            value,
+                            label: messages.technicalSkills[id],
+                        }))}
                     />
 
                     <TechnicalProfile
-                    title={messages.technicalProfile.title}
-                    attributes={messages.technicalProfile.attributes}
+                        title={messages.technicalProfile.title}
+                        attributes={messages.technicalProfile.attributes}
                     />
-                </div>
+                </CardEntranceList>
             </div>
         </div>
         <SkillsTechnologyPanels

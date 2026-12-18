@@ -49,9 +49,10 @@ export default async function SectionPage({
   const currentSection = getSection(section);
   const currentLocale = getLocale(locale);
   const title = navigationMessages[currentLocale].items[currentSection];
+  const clipHorizontalOverflow = currentSection === "projects" || currentSection === "skills";
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-2 sm:px-8 sm:py-5">
+    <main className={`mx-auto w-full max-w-7xl px-4 py-2 sm:px-8 sm:py-5 ${clipHorizontalOverflow ? "overflow-x-clip" : ""}`}>
       <h1 className="font-display text-5xl leading-none font-bold sm:text-6xl">
         {title}
       </h1>

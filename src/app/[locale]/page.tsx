@@ -34,7 +34,7 @@ export default async function HomePage({ params }: HomePageProps) {
   return (
     <main
       data-page="home"
-      className="mx-auto grid w-full max-w-7xl gap-5 px-4 py-10 sm:px-8 sm:py-14 lg:gap-7"
+      className="mx-auto grid w-full max-w-7xl gap-5 overflow-x-clip px-4 py-10 sm:px-8 sm:py-14 lg:gap-7"
     >
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-7">
 
@@ -116,6 +116,7 @@ export default async function HomePage({ params }: HomePageProps) {
         <section
           aria-labelledby="attributes-heading"
           className="
+            home-attributes-entrance
             relative isolate flex min-h-[360px] w-full flex-col
             rounded-lg
             lg:col-start-3 lg:row-start-1

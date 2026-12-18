@@ -1,0 +1,11 @@
+.list {
+  --card-entrance-offset: -9rem 0;
+}
+
+.list > li:nth-child(2) {
+  --card-entrance-offset: 0 4rem;
+}
+
+.list > li:nth-child(3) {
+  --card-entrance-offset: 9rem 0;
+}

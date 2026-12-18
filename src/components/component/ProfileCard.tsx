@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import styles from "./ProfileCard.module.css";
 
 type ProfileCardProps = {
   image: string;
@@ -22,12 +23,13 @@ export function ProfileCard({ image, alt }: ProfileCardProps) {
         width={1056}
         height={1421}
         priority
-        className="
+        className={`
+          ${styles.entrance}
           h-auto w-full
           max-w-[420px]
           object-contain
           select-none
-        "
+        `}
         sizes="(max-width: 768px) 90vw, 420px"
         draggable={false}
       />
