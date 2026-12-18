@@ -7,6 +7,7 @@ export type ShortcutCardProps = {
   title: string;
   description: string;
   href: string;
+  openInNewTab?: boolean;
 };
 
 export function ShortcutCard({
@@ -14,10 +15,13 @@ export function ShortcutCard({
   title,
   description,
   href,
+  openInNewTab = false,
 }: ShortcutCardProps) {
   return (
     <Link
       href={href}
+      target={openInNewTab ? "_blank" : undefined}
+      rel={openInNewTab ? "noopener" : undefined}
       className="
         group relative flex h-full min-h-[110px]
         w-full items-center gap-5

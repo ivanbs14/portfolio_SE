@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RESUME_LINKS } from "@/data/resume";
 import { getLocale } from "@/lib/locales";
 import { technicalAttributes } from "@/lib/technical-attributes";
 import { homeMessages } from "@/messages/home";
@@ -8,7 +9,7 @@ import { ProfessionalSummary } from "@/components/component/ProfessionalSummary"
 import { StackList } from "@/components/component/StackList";
 import { SiDocker, SiNodedotjs, SiPostgresql, SiReact } from "react-icons/si";
 import { ShortcutSection } from "@/components/home/ShortcutSection";
-import { FiBriefcase, FiFolder, FiMail } from "react-icons/fi";
+import { FiBriefcase, FiDownload, FiMail } from "react-icons/fi";
 import { ProfileCard } from "@/components/component/ProfileCard";
 
 type HomePageProps = {
@@ -171,10 +172,11 @@ export default async function HomePage({ params }: HomePageProps) {
         title={messages.shortcuts}
         items={[
           {
-            icon: <FiFolder />,
-            title: (messages.Shortcut1),
-            description: (messages.Shortcut1Description),
-            href: `/${locale}/projects`,
+            icon: <FiDownload />,
+            title: messages.resumeTitle,
+            description: messages.resumeDescription,
+            href: RESUME_LINKS[locale],
+            openInNewTab: true,
           },
           {
             icon: <FiBriefcase  />,
